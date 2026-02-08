@@ -41,11 +41,17 @@ struct ContentView: View {
                 }
                 .tag(3)
 
+            PVPTrainingGuideView()
+                .tabItem {
+                    Label("PVP 훈련", systemImage: "flame.fill")
+                }
+                .tag(4)
+
             SettingsView()
                 .tabItem {
                     Label(String(localized: "settings"), systemImage: "gearshape.fill")
                 }
-                .tag(4)
+                .tag(5)
         }
         .tint(.orange)
     }

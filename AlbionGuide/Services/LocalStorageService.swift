@@ -8,12 +8,14 @@ class LocalStorageService: ObservableObject {
     @Published var favoriteArmorIds: Set<Int> = []
     @Published var favoriteSpellIds: Set<Int> = []
     @Published var recentViewedWeaponIds: [Int] = []
-    
+    @Published var completedTrainingSteps: Set<String> = []
+
     private let buildsKey = "savedBuilds"
     private let favoriteWeaponsKey = "favoriteWeapons"
     private let favoriteArmorsKey = "favoriteArmors"
     private let favoriteSpellsKey = "favoriteSpells"
     private let recentViewedKey = "recentViewed"
+    private let trainingStepsKey = "completedTrainingSteps"
     
     private init() {
         loadAll()
@@ -23,6 +25,7 @@ class LocalStorageService: ObservableObject {
         loadBuilds()
         loadFavorites()
         loadRecentViewed()
+        loadTrainingProgress()
     }
     
     private func loadBuilds() {
@@ -102,17 +105,38 @@ class LocalStorageService: ObservableObject {
         UserDefaults.standard.set(recentViewedWeaponIds, forKey: recentViewedKey)
     }
     
+    // MARK: - PVP Training Progress
+
+    private func loadTrainingProgress() {
+        completedTrainingSteps = Set(UserDefaults.standard.stringArray(forKey: trainingStepsKey) ?? [])
+    }
+
+    func toggleTrainingStep(_ stepId: String) {
+        if completedTrainingSteps.contains(stepId) {
+            completedTrainingSteps.remove(stepId)
+        } else {
+            completedTrainingSteps.insert(stepId)
+        }
+        UserDefaults.standard.set(Array(completedTrainingSteps), forKey: trainingStepsKey)
+    }
+
+    func isTrainingStepCompleted(_ stepId: String) -> Bool {
+        completedTrainingSteps.contains(stepId)
+    }
+
     func clearAll() {
         builds = []
         favoriteWeaponIds = []
         favoriteArmorIds = []
         favoriteSpellIds = []
         recentViewedWeaponIds = []
-        
+        completedTrainingSteps = []
+
         UserDefaults.standard.removeObject(forKey: buildsKey)
         UserDefaults.standard.removeObject(forKey: favoriteWeaponsKey)
         UserDefaults.standard.removeObject(forKey: favoriteArmorsKey)
         UserDefaults.standard.removeObject(forKey: favoriteSpellsKey)
         UserDefaults.standard.removeObject(forKey: recentViewedKey)
+        UserDefaults.standard.removeObject(forKey: trainingStepsKey)
     }
 }
