@@ -17,6 +17,16 @@
     "%lld" : {
 
     },
+    "%lld / %lld 완료" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld / %2$lld 완료"
+          }
+        }
+      }
+    },
     "%lld items" : {
       "localizations" : {
         "en" : {
@@ -32,6 +42,22 @@
           }
         }
       }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+
+    },
+    "~%lldh" : {
+
     },
     "accessories" : {
       "localizations" : {
@@ -826,6 +852,15 @@
         }
       }
     },
+    "PHASE %lld" : {
+
+    },
+    "PVP 훈련" : {
+
+    },
+    "PVP 훈련 가이드" : {
+
+    },
     "q_skill" : {
       "localizations" : {
         "en" : {
@@ -1263,6 +1298,36 @@
           }
         }
       }
+    },
+    "고수 TIP" : {
+
+    },
+    "예상 소요: 약 %lld시간" : {
+
+    },
+    "완료" : {
+
+    },
+    "완료됨 - 탭하여 취소" : {
+
+    },
+    "이 단계를 완료로 표시" : {
+
+    },
+    "전장의 지배자가 되어라" : {
+
+    },
+    "전체 진행률" : {
+
+    },
+    "초보에서 고수까지, 단계별 PVP 훈련 프로그램" : {
+
+    },
+    "축하합니다! 모든 훈련을 완료했습니다!" : {
+
+    },
+    "훈련 내용" : {
+
     }
   },
   "version" : "1.1"
